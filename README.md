@@ -13,65 +13,48 @@ backend/    Spring Boot / Java（Eclipseで開発）
 docs/       要件定義・API設計（追加予定）
 ```
 
-## 開発環境
-
-動作確認済みの環境（2026-12-22時点）。バージョンはチームで揃えること。
-
-### 共通
-
-- Git
-- 文字コード UTF-8、改行コード LF
-
-### フロントエンド（frontend/）
-
-| 項目 | バージョン |
-|---|---|
-| Node.js | 24.22.3（miseで管理） |
-| npm | 11.19.1 |
-| Expo CLI / SDK | 58.1.26 / SDK 58 |
-| React Native / React | 0.88.2 / 19.3.0 |
-| TypeScript | 6.0 |
-| react-native-maps | 1.29.11 |
-| expo-location | 58.0.24 |
-| Xcode | 27.3（iOSシミュレータで起動確認済み） |
-| CocoaPods / Ruby | 1.17.0 / 4.0.10 |
-| Android Studio | 2025.3（同梱JDK 21.0.10） |
-| Android SDK | platforms android-36.1 / 37.0、build-tools 36.0〜37.0、NDK 27.1 |
-
-- watchman は未導入でも動くが、入れるとMetroのファイル変更検知が速くなる（任意）：`brew install watchman`
-- Android SDKのパスは各自のシェル設定に追加しておくと `adb` がそのまま使える：
-
-```sh
-export ANDROID_HOME=$HOME/Library/Android/sdk
-export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
-```
-
-### バックエンド（backend/）
-
-| 項目 | バージョン |
-|---|---|
-| Spring Boot | 4.2.0 |
-| Java | 21（Gradle toolchainで指定。JDK 21が必要） |
-| Gradle | 9.9.4（wrapper同梱） |
-| Eclipse | 4.35.0 |
-| DB | Supabase PostgreSQL（東京リージョン、Session pooler経由） |
-
-- ターミナルの `JAVA_HOME` がJDK 25等でも、Gradle toolchainによりJava 21でビルドされる
-
 ## 環境変数
 
-キーやパスワードはリポジトリに書かず、各自の `.env` やIDEの環境変数に設定する。値はチーム内で別途共有する。
+キーやパスワードはリポジトリ（コード・Issue・PR）に書かず、各自の `.env` やIDEの環境変数に設定する。
 
-### frontend/.env
+| 変数名 | 設定する場所 | 内容 |
+|---|---|---|
+| `GOOGLE_MAPS_IOS_API_KEY` | `frontend/.env` | Google Maps（iOS用）のAPIキー |
+| `GOOGLE_MAPS_ANDROID_API_KEY` | `frontend/.env` | Google Maps（Android用）のAPIキー |
+| `SUPABASE_DB_PASSWORD` | Eclipseの実行構成の環境変数 | SupabaseのDBパスワード |
 
+`frontend/.env` は、見本の `frontend/.env.example` をコピーして作る。
+
+### 値の受け渡し
+
+- 値は長野からDiscordに送られた値を使用する。GitHub上には絶対に貼らない
+- AndroidのGoogle Mapsキーは、許可した端末（デバッグ用署名のSHA-1）でしか動かない。Androidで動かす人は、次のコマンドで表示される `SHA1:` の値を 長野 に送り、キーの許可リストに追加してもらう(やり方わからないから少し時間かかると思う^^)
+
+```sh
+keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android | grep SHA1
 ```
-GOOGLE_MAPS_IOS_API_KEY=
-GOOGLE_MAPS_ANDROID_API_KEY=
+
+## 起動方法
+
+### フロントエンド
+
+```sh
+cd frontend
+npm install
+cp .env.example .env        # 受け取った値を書き込む
+npx expo prebuild --clean   # ios/ と android/ を生成する（手で編集しない）
+npx expo run:ios            # Androidなら npx expo run:android
 ```
 
-### backend
+2回目以降は `npx expo start` でMetroを起動し、`i`（iOS）または `a`（Android）で開く。
 
-- DB接続情報（Supabaseの接続先・パスワード）は環境変数で渡す。Eclipseの実行構成の環境変数に設定する運用
+### バックエンド
+
+1. Eclipseで `backend/` をGradleプロジェクトとしてインポートする
+2. 実行構成の「環境」タブに `SUPABASE_DB_PASSWORD` を追加する
+3. `BackendApplication` を実行する
+4. ブラウザで http://localhost:8080/api/db-check を開き、PostgreSQLのバージョンが表示されれば成功
+
 
 ## 注意
 
