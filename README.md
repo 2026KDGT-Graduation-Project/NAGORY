@@ -10,7 +10,6 @@
 ```
 frontend/   Expo / React Native（VS Codeで開発）
 backend/    Spring Boot / Java（Eclipseで開発）
-docs/       要件定義・API設計（追加予定）
 ```
 
 ## 環境変数
