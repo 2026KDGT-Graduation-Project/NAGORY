@@ -14,6 +14,9 @@ npm-debug.*
 .settings/
 bin/
 
+# IntelliJ IDEA / Android Studio
+.idea/
+
 # 環境変数
 .env
 .env.local
