@@ -12,5 +12,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ['expo-location', {
       locationWhenInUsePermission: 'NAGORYで現在地を表示するために位置情報を使用します。',
     }],
+    "expo-router",
   ],
 });
