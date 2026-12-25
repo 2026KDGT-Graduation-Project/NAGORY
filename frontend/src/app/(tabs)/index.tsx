@@ -13,6 +13,12 @@ export default function MainMapRoute() {
         <Pressable style={styles.btn} onPress={() => router.push('/(auth)/login')}>
           <Text style={styles.btnText}>ログインへ</Text>
         </Pressable>
+        <Pressable style={styles.btn} onPress={() => router.push('/boards/1')}>
+  <Text style={styles.btnText}>掲示板詳細へ</Text>
+</Pressable>
+<Pressable style={styles.btn} onPress={() => router.push('/boards/create')}>
+  <Text style={styles.btnText}>掲示板作成へ</Text>
+</Pressable>
       </View>
     </View>
   );
