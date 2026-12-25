@@ -5,8 +5,17 @@ export default function TabsLayout() {
   return (
     <Tabs screenOptions={{ headerShown: true }}>
       <Tabs.Screen name="index" options={{ title: 'マップ' }} />
-      <Tabs.Screen name="memories" options={{ title: 'メモリー' }} />
       <Tabs.Screen
+  name="jump"
+  options={{ title: 'ジャンプ' }}
+  listeners={{
+    tabPress: (e) => {
+      e.preventDefault();
+      router.push('/posts/1'); // 仮の移動先（後でランダム投稿に差し替え）
+    },
+  }}
+/>
+<Tabs.Screen
         name="create-trigger"
         options={{
           title: '+',
@@ -20,6 +29,8 @@ export default function TabsLayout() {
           ),
         }}
       />
+      <Tabs.Screen name="memories" options={{ title: 'メモリー' }} />
+      
       <Tabs.Screen name="profile" options={{ title: 'マイページ' }} />
     </Tabs>
   );
