@@ -1,5 +1,14 @@
-import { PlaceholderScreen } from '../../components/PlaceholderScreen';
+import { router } from 'expo-router';
 
+import { PasswordResetScreen } from '../../features/auth/PasswordResetScreen';
+
+// SCR-03 パスワード再設定。本物の再設定処理は別 Issue。今は入力が正しければログインへ戻るだけ（仮）
 export default function Screen() {
-  return <PlaceholderScreen code="SCR-03" title="パスワード再設定" actions={[{"label":"ログインへ","href":"/login"}]} />;
+  return (
+    <PasswordResetScreen
+      onSubmit={() => router.dismissTo('/login')}
+      onBack={() => router.back()}
+      onGoLogin={() => router.dismissTo('/login')}
+    />
+  );
 }
