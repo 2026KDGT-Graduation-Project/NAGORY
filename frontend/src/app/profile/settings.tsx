@@ -1,5 +1,10 @@
-import { PlaceholderScreen } from '../../components/PlaceholderScreen';
+import { Button, View } from 'react-native';
+import { signOut } from '../../features/auth/authActions';
 
-export default function Screen() {
-  return <PlaceholderScreen code="SCR-06" title="プロフィール設定" actions={[{"label":"ブロック済み一覧","href":"/profile/blocked"},{"label":"ログアウト","href":"/login"}]} />;
+export default function SettingsScreen() {
+  return (
+    <View style={{ flex: 1, justifyContent: 'center' }}>
+      <Button title="ログアウト" onPress={() => signOut()} />
+    </View>
+  );
 }
